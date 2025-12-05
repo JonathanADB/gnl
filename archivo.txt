@@ -1,0 +1,4 @@
+Esta es una línea muy larga que supera con creces el tamaño del buffer, y debería ser leída correctamente por get_next_line aunque se divida en varios bloques de lectura. Aquí seguimos añadiendo palabras para que la línea sea realmente extensa y podamos comprobar que la concatenación funciona bien y no se corta antes de tiempo. Todavía más texto para asegurarnos de que la longitud es mayor que cualquier BUFFER_SIZE razonable.
+Otra línea también bastante larga, con muchas palabras y frases encadenadas, para verificar que la función puede devolverla completa en una sola llamada, incluso si internamente necesita varias lecturas del archivo.
+Una línea corta
+Última línea sin salto
