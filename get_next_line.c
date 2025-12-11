@@ -6,7 +6,7 @@
 /*   By: jonadomi <jonadomi@student.42urduliz.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/11 16:05:51 by jonadomi          #+#    #+#             */
-/*   Updated: 2025/12/11 17:12:14 by jonadomi         ###   ########.fr       */
+/*   Updated: 2025/12/11 17:41:26 by jonadomi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,10 +56,13 @@ static char	*update_resto(char *s)
 
 static char	*read_until_newline(int fd, char *resto)
 {
-	char	buffer[BUFFER_SIZE + 1];
+	char	*buffer;
 	int		bytes_read;
 	char	*tmp;
 
+	buffer = (char *)malloc(BUFFER_SIZE + 1);
+	if (!buffer)
+		return (NULL);
 	bytes_read = 1;
 	while ((!resto || !ft_strchr(resto, '\n')) && bytes_read > 0)
 	{
@@ -72,6 +75,7 @@ static char	*read_until_newline(int fd, char *resto)
 			resto = tmp;
 		}
 	}
+	free(buffer);
 	return (resto);
 }
 
